@@ -1,5 +1,10 @@
 # Kovacs memory and hidden relaxation modes
 
+**Outreach pilot · [Does chocolate remember?](outreach/chocolate/README.md)**
+Try a 15-minute blind comparison, then predict the energy trace below.
+Visitor cards are available in [English](outreach/chocolate/en.md) and
+[Deutsch](outreach/chocolate/de.md).
+
 **When does a correct measurement conceal an incomplete preparation?** Two small
 calculations compare what a single observable says with what the rest of the
 state predicts. These are exploratory model results. No experimental data or
