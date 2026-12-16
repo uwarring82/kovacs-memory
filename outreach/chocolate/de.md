@@ -44,3 +44,5 @@ Zwei große Beiträge heben sich beim Umschalten fast auf. Einer klingt rasch ab
 ## 3. Was hat die Schokolade gezeigt?
 
 Erkläre es mit eigenen Worten. Was müsstest du als Nächstes messen, um bei Schokolade nach einem solchen Buckel zu suchen?
+
+[Die Geschichte hinter dem Versuch lesen](https://uwarring82.github.io/kovacs-memory/essay.html?lang=de)

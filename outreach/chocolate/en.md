@@ -44,3 +44,5 @@ Two large contributions nearly cancel at the switch. One fades in about **1.4 sw
 ## 3. What did the chocolate show?
 
 Explain it in your own words. What would you have to measure next to test for a hump in chocolate?
+
+[Read the story behind the activity](https://uwarring82.github.io/kovacs-memory/essay.html)
