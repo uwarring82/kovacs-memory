@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from kovacs import lattice, equilibrium, step, match, traces, COLD, FINAL, HOT, WARM
+from kovacs import lattice, equilibrium, step, match, traces, COLD, FINAL, HOT, TC, WARM
 from qubit import FIRST_MINIMUM, W, steady, population, switch
 from spectral import FinalModes
 
@@ -46,6 +46,19 @@ class Tests(unittest.TestCase):
         residual = (match()[2]-equilibrium(FINAL)) @ np.linalg.matrix_power(step(FINAL), 160000)
         self.assertLess(abs(residual).sum(), 1e-9)
 
+    def test_peak_fractions_and_shape_spread(self):
+        # METHODS, "Waiting and signed modes": four waits, first 16,000 attempts.
+        shapes = []
+        for ratio in (0.4, 0.45, 0.5, 0.55):
+            excess = traces(ratio * TC)[2][:, 1]
+            shapes.append(excess / excess.max())
+        central = shapes[2]  # 0.50 Tc; 16 attempts per sweep
+        np.testing.assert_allclose(central[[100 * 16, 1000 * 16]],
+                                   [0.83344911, 0.12566502], rtol=0, atol=5e-8)
+        spread = np.ptp(shapes, axis=0)
+        self.assertEqual(spread.argmax(), 11)
+        self.assertAlmostEqual(spread[11], 0.00393777, delta=5e-9)
+
     def test_mode_reconstruction(self):
         modes = FinalModes()
         coeff = modes.coefficients(match()[2])
@@ -71,6 +84,8 @@ class Tests(unittest.TestCase):
         lead, remainder, ratio = modes.direct_tail(16000)
         self.assertAlmostEqual(lead, .16188209, places=7)
         self.assertTrue(0 < remainder < 1e-12 < lead)
+        # B r^16000 as quoted in METHODS, "Direct quenches".
+        np.testing.assert_allclose(remainder, 6.28619e-13, rtol=1e-5)
         self.assertTrue(0 < ratio < 1)
 
 
@@ -89,6 +104,14 @@ class QubitTests(unittest.TestCase):
         self.assertAlmostEqual(minima[1] / minima[0], 2 + np.sqrt(3))
         with self.assertRaises(ValueError):
             population(1, q, 0)
+
+    def test_initial_slopes(self):
+        # Per lifetime, forward then reversed; second-order one-sided difference.
+        _, q = switch()
+        h = 1e-5
+        slopes = [(4 * population(h, q, sign) - population(2 * h, q, sign)
+                   - 3 * population(0, q, sign)) / (2 * h) for sign in (1, -1)]
+        np.testing.assert_allclose(slopes, [-0.14088324, -0.52578342], rtol=0, atol=2e-8)
 
     def test_phase_difference(self):
         t = np.linspace(0, 8, 201)
