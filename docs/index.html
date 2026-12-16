@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovacs Memory · Does chocolate remember?</title>
+<meta name="description" content="Compare chocolate tempering with the Kovacs protocol, predict a spin system’s response and explore a driven qubit. A bilingual classroom activity.">
+<link rel="stylesheet" href="style.css">
+<script defer src="traces.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#discover"><span class="mark" aria-hidden="true"></span>Kovacs Memory</a>
+  <nav><a href="#discover" data-de="Entdecken">Discover</a><a href="#explore" data-de="Ausprobieren">Explore</a><a href="#research" data-de="Forschung">Research</a></nav>
+  <button id="lang" lang="de">Deutsch</button>
+</div></header>
+<main>
+<section id="discover" class="wrap intro">
+  <div>
+    <p class="eyebrow" data-de="Physik zum Mitmachen · 15 Minuten">Physics activity · 15 minutes</p>
+    <h1><span data-de="Kann sich Schokolade">Does chocolate</span> <em data-de="erinnern?">remember?</em></h1>
+    <p class="lead" data-de="Zwei Stücke aus derselben Schmelze sind jetzt gleich warm. Verrät ihr Glanz, welches vor dem Erstarren noch einmal erwärmt wurde?">Two pieces from the same melt are now equally warm. Can their shine tell you which one was warmed a second time before it set?</p>
+    <div class="actions"><a class="cta" href="#paths" data-de="Wege vergleichen ↓">Compare the paths ↓</a><a data-card href="https://github.com/uwarring82/kovacs-memory/blob/main/outreach/chocolate/en.md" data-de="Mitmachkarte →">Visitor card →</a></div>
+  </div>
+  <div class="cover" aria-hidden="true">
+    <div class="lattice"></div>
+    <div class="caption"><span data-de="Schokolade">Chocolate</span><span>⟶</span><span data-de="Spinmodell">Spin model</span></div>
+  </div>
+</section>
+<section class="wrap paths" id="paths">
+  <p class="eyebrow" data-de="01 / Was bestimmt den Zeitpunkt?">01 / What sets the timing?</p>
+  <h2 data-de="Erst abkühlen, dann wieder erwärmen">Cool down, then warm partway back up</h2>
+  <div class="pair">
+    <article>
+      <h3 data-de="Schokolade temperieren">Tempering chocolate</h3>
+      <svg viewBox="0 0 400 155" aria-hidden="true">
+        <path class="base" d="M12 12V145H390"/>
+        <path class="temp" d="M22 30H83L153 110H195L255 72H305L376 129"/>
+        <text x="25" y="58" data-de="Schmelze">Melt</text><text x="130" y="133" data-de="Kühlen">Cool</text>
+        <text x="235" y="59" data-de="Erwärmen">Reheat</text><text x="278" y="136" data-de="Erstarren">Set</text>
+      </svg>
+      <p data-de="Das Rezept gibt vor, wann die Schokolade wieder erwärmt wird. Der Glanz muss dabei keinen Zielwert erreichen. Auch zwei Fotos im Abstand einer Woche belegen noch keinen Anstieg mit anschließender Rückkehr.">A recipe sets the reheating step. We never check for a particular shine before warming the chocolate. Even two photos a week apart cannot establish a rise and return.</p>
+    </article>
+    <article>
+      <h3 data-de="Magnete simulieren">Simulating magnets</h3>
+      <svg viewBox="0 0 400 155" aria-hidden="true">
+        <path class="base" d="M12 12V145H390"/>
+        <path class="temp green" d="M22 30H95V110H230V72H382"/>
+        <circle cx="230" cy="72" r="6" fill="#14675f"/>
+        <text x="25" y="58" data-de="Heiß">Hot</text><text x="137" y="133" data-de="Warten">Wait</text>
+        <text x="164" y="53" data-de="Energie passt">Energy matches</text><text x="310" y="103" data-de="Halten">Hold</text>
+      </svg>
+      <p data-de="Wir kühlen viele Gitter mit je 16 Magneten. Sobald ihre mittlere Energie dem Gleichgewichtswert der Zieltemperatur entspricht, schalten wir auf diese Temperatur um und halten sie konstant.">We cool many grids of 16 magnets. Once their mean energy matches the equilibrium value for the target temperature, we switch to that temperature and hold it steady.</p>
+    </article>
+  </div>
+  <p class="note" data-de="Skizzen der Temperatur über der Zeit. Die Verläufe haben unterschiedliche Skalen. Hier sind keine Messdaten von Schokolade dargestellt.">Schematic temperature histories over time, each with its own scale. No chocolate measurements are shown.</p>
+</section>
+<section class="lab" id="explore"><div class="wrap">
+  <p class="eyebrow" data-de="02 / Erst tippen, dann aufdecken">02 / Predict, then reveal</p>
+  <h2 data-de="Die Energie stimmt. Bleibt das so?">The energy matches. Will it stay there?</h2>
+  <p data-de="Die Abweichung vom Gleichgewichtswert beginnt bei null. Was geschieht direkt nach dem Umschalten im Spinmodell?">The energy difference from equilibrium starts at zero. What happens just after the switch in the spin model?</p>
+  <div class="actions" id="vote">
+    <button data-answer="rise" data-de="Sie steigt ↑">It rises ↑</button>
+    <button data-answer="stay" data-de="Sie bleibt bei null →">It stays at zero →</button>
+    <button data-answer="fall" data-de="Sie fällt ↓">It falls ↓</button>
+    <button class="plain" data-answer="skip" data-de="Direkt aufdecken">Show me</button>
+  </div>
+  <noscript><a href="https://github.com/uwarring82/kovacs-memory/blob/main/outreach/chocolate/en.md">Use the illustrated visitor card without JavaScript →</a></noscript>
+  <div id="answer" hidden>
+    <p id="feedback" role="status" tabindex="-1"></p>
+    <div class="tabs">
+      <button id="spin" aria-pressed="true" data-de="Spinmodell">Spin model</button>
+      <button id="qubit" aria-pressed="false" data-de="Qubit">Qubit</button>
+      <button class="plain" id="reset" data-de="Neu beginnen">Start over</button>
+    </div>
+    <div class="panel">
+      <div id="control"><label for="setting" id="settingLabel"></label> <select id="setting"></select></div>
+      <div id="metric"></div>
+      <svg id="plot" role="img"></svg>
+      <p id="axis"></p>
+    </div>
+    <div id="spinText">
+      <h3 data-de="Der Kovacs-Buckel im Spinmodell">The Kovacs hump in the spin model</h3>
+      <p data-de="Zunächst heben sich mehrere Energiebeiträge auf. Ein großer negativer Beitrag klingt in rund 1,4 Sweeps ab, ein positiver in rund 476. Die Energie steigt und kehrt zurück. Ein Sweep umfasst 16 Tauschversuche. J ist die Energieskala für zwei Nachbarn. Tc bezeichnet die kritische Temperatur des unendlich großen Gitters. Die logarithmische Achse beginnt nach dem Umschalten.">Several contributions to the energy cancel at first. A large negative contribution decays in about 1.4 sweeps and a positive one in about 476. Energy rises and returns. One sweep is 16 attempted swaps. J sets the energy scale for two neighbours. Tc is the critical temperature of the infinite lattice. The logarithmic axis starts just after the switch.</p>
+      <p data-de="Was hat die Schokolade gezeigt? Der Glanz kann etwas über die Vorgeschichte verraten. Ein Kovacs-Buckel in Kakaobutter bleibt eine offene Frage.">What did the chocolate show? Shine can give clues about preparation. A Kovacs hump in cocoa butter remains an open question.</p>
+    </div>
+    <div id="qubitText" hidden>
+      <h3 data-de="Eine andere Ursache für eine Abweichung">A different source of motion</h3>
+      <p data-de="Beim gedämpften Qubit entspricht die Besetzung anfangs dem stationären Wert von ⅓. Eine Schwingung wandelt Kohärenz in eine Änderung der Besetzung um. Drehe die Phase des letzten Antriebs um 180°. Beide Kurven fallen zuerst, aber unterschiedlich tief. Das allein belegt kein Gedächtnis der Umgebung.">The damped qubit starts at its stationary excited population of ⅓. An oscillation converts coherence into a population change. Reverse the final drive by 180°. Both traces start by falling, to different depths. This alone cannot establish environmental memory.</p>
+    </div>
+  </div>
+</div></section>
+<section id="research" class="wrap">
+  <p class="eyebrow" data-de="03 / Unterricht und Forschung">03 / Teaching and research</p>
+  <h2 data-de="Selbst ausprobieren">Run the activity</h2>
+  <p class="lead" data-de="Welche Beobachtung würde dich überzeugen? Der Leitfaden trennt den Vergleich der Schokoladenstücke von einem möglichen Versuch an Kakaobutter.">What observation would convince you? The guide separates the classroom comparison from a proposed test in cocoa butter.</p>
+  <div class="links">
+    <a data-guide href="https://github.com/uwarring82/kovacs-memory/blob/main/outreach/chocolate/README.md" data-de="Leitfaden und Protokoll">Guide and session record</a>
+    <a data-card href="https://github.com/uwarring82/kovacs-memory/blob/main/outreach/chocolate/en.md" data-de="Mitmachkarte">Visitor card</a>
+    <a href="https://github.com/uwarring82/kovacs-memory/blob/main/METHODS.md" data-de="Methoden und Grenzen (EN)">Methods and limitations</a>
+    <a href="https://github.com/uwarring82/kovacs-memory/tree/main/results" data-de="Daten der Simulationen">Simulation data</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap bar"><span>Ulrich Warring · <span data-de="Universität Freiburg">University of Freiburg</span></span><a href="https://github.com/uwarring82/kovacs-memory">GitHub →</a><a href="https://github.com/uwarring82/kovacs-memory/blob/main/LICENSE-DATA">CC BY 4.0 →</a></div></footer>
+</body>
+</html>

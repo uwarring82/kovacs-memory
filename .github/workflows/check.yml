@@ -19,4 +19,6 @@ jobs:
       - run: python -m unittest -v
       - run: python reproduce.py --check
       - run: python outreach/chocolate/figures.py --check
+      - run: python site_data.py --check
+      - run: node --check docs/explore.js
       - run: python reproduce.py
