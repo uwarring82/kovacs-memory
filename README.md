@@ -5,6 +5,11 @@ calculations compare what a single observable says with what the rest of the
 state predicts. These are exploratory model results. No experimental data or
 claims of priority are implied.
 
+**Outreach pilot · [Does chocolate remember?](outreach/chocolate/README.md)**
+Try a 15-minute blind comparison, then predict the energy trace below.
+Visitor cards are available in [English](outreach/chocolate/en.md) and
+[Deutsch](outreach/chocolate/de.md).
+
 ![Energy after matching, total variation after direct cooling, and a driven qubit with a dephased control](results/comparison.png)
 
 ## A finite Kawasaki benchmark
