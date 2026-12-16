@@ -12,10 +12,18 @@ COLD = 0.5 * TC
 
 
 @lru_cache(None)
-def lattice():
+def configurations():
+    """Half-filled bit labels and their spin configurations in the same order."""
     bits = 1 << np.arange(16)
     labels = bits[np.array(list(combinations(range(16), 8)))].sum(axis=1)
     spins = 2 * ((labels[:, None] & bits) > 0).astype(int) - 1
+    return labels, spins
+
+
+@lru_cache(None)
+def lattice():
+    bits = 1 << np.arange(16)
+    labels, spins = configurations()
     grid = np.arange(16).reshape(4, 4)
     # Minimum bit label under translations, square symmetries and global reversal.
     key = labels.copy()
@@ -74,9 +82,14 @@ def match(cold=COLD, hot=HOT, final=FINAL):
 
 
 def traces(cold=COLD, attempts=16000):
+    n, fraction, q = match(cold)
+    return n, fraction, evolve(q, attempts)
+
+
+def evolve(q, attempts=16000):
+    """Propagate the matched distribution and both direct-quench references."""
     energy, reps, *_ = lattice()
     e = energy[reps] / 16
-    n, fraction, q = match(cold)
     pi, p = equilibrium(FINAL), step(FINAL)
     delta = np.stack([q, equilibrium(HOT), equilibrium(WARM)]) - pi
     out = np.empty((attempts + 1, 6))
@@ -84,7 +97,7 @@ def traces(cold=COLD, attempts=16000):
         out[k] = [k / 16, delta[0] @ e, delta[0] @ (e**2),
                   *(.5 * np.abs(delta).sum(axis=1))]
         delta = delta @ p
-    return n, fraction, out
+    return out
 
 
 if __name__ == "__main__":

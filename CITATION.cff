@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+title: "Kovacs memory and hidden relaxation modes"
+message: "Please cite this software and include the commit used. See LICENSE-DATA for data, figures and outreach materials."
+authors:
+  - family-names: Warring
+    given-names: Ulrich
+    affiliation: "Institute of Physics, University of Freiburg, Germany"
+repository-code: "https://github.com/uwarring82/kovacs-memory"
+license: MIT
+keywords:
+  - Kovacs effect
+  - Mpemba effect
+  - Kawasaki dynamics
+  - open quantum systems
