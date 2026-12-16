@@ -5,51 +5,64 @@ calculations compare what a single observable says with what the rest of the
 state predicts. These are exploratory model results. No experimental data or
 claims of priority are implied.
 
-![Energy after matching, total variation after direct cooling, and a driven qubit with a dephased control](results/comparison.png)
+![Kawasaki energy rises then returns, the hotter direct quench stays farther from equilibrium, and reversing the qubit drive deepens the population dip](results/comparison.png)
 
 ## A finite Kawasaki benchmark
 
-We revisit the model and direct-quench pair from
-[kawasaki-2d-timescales v1.0.1](https://github.com/uwarring82/kawasaki-2d-timescales/tree/a408ecce8e15ad36e634ef2491d6332238ffdacf).
-That project reported no supported inversion for its main coarsening comparison.
-Here we ask whether the same local update rule can nevertheless reveal memory.
+On a periodic 4×4 square at zero magnetization, cool from **10 J/k_B (4.41 Tc)**
+to **0.50 Tc**. Wait until the ensemble mean energy matches equilibrium at
+**0.60 Tc**, then switch to that bath. The mean energy per spin starts at
+−0.87609681 J while the distribution is still **0.017737** away from equilibrium
+in total variation. This distance cannot increase under the final Markov kernel.
+Yet the energy rises by **0.00350745 J per spin** before returning.
 
-On a periodic 4×4 square at zero magnetization, cool from 10 to 0.5 Tc,
-wait until the ensemble energy matches equilibrium at 0.6 Tc, then switch to
-0.6 Tc. The mean energy per spin starts at −0.87609681 J within rounding.
-The total variation distance from equilibrium is still **0.017737**. After
-**9 sweeps** the energy overshoots by **0.00350745 J per spin**, even as that
-distance decreases. The energy second moment was already displaced at the switch.
+Two contributions dominate. The negative one (−0.002998 J per spin) decays
+in **1.39 sweeps**, exposing a positive one (+0.003607 J per spin) that decays
+in **475.70 sweeps**. The broad maximum near nine sweeps reflects their
+competition with several smaller contributions. The log plot starts after
+one attempt and follows the return through 10,000 sweeps.
 
-| Waiting temperature / Tc | Mean waiting time (sweeps) | Peak excess per spin / J |
-|---:|---:|---:|
-| 0.40 | 3586.33 | 0.005995 |
-| 0.45 | 2317.93 | 0.004898 |
-| 0.50 | 1729.60 | 0.003507 |
-| 0.55 | 1529.04 | 0.001857 |
+| Waiting T / Tc | Mean wait (sweeps) | Peak per spin / J | Peak / equilibrium energy step |
+|---:|---:|---:|---:|
+| 0.40 | 3586.33 | 0.005995 | 5.14% |
+| 0.45 | 2317.93 | 0.004898 | 4.69% |
+| 0.50 | 1729.60 | 0.003507 | 4.29% |
+| 0.55 | 1529.04 | 0.001857 | 3.97% |
 
-For direct quenches from 10 and 2.4 to that same final bath, the hotter start
-remains farther away in total variation at every attempted update through
-1,000 sweeps. This finite window and metric do not exclude crossings in other
-observables or establish thermodynamic-limit behaviour.
+The last column divides by the equilibrium energy increase from the waiting
+bath to the final bath. The four curves nearly coincide after peak normalization.
 
-## A coherence control
+## Direct quenches and the Mpemba comparison
+
+The middle panel revisits the [upstream 4×4 spectral benchmark](https://github.com/uwarring82/kawasaki-2d-timescales/blob/a408ecce8e15ad36e634ef2491d6332238ffdacf/results/m5_spectral_v1/spectral_report.json).
+Here we add the energy-matched preparation on that same kernel. Direct starts
+at **10 and 2.4 J/k_B** (4.41 and 1.06 Tc) have slow-mode overlap magnitudes
+1.85143 and 1.46789. The hotter start stays farther from equilibrium in total
+variation through 1,000 sweeps. A [spectral bound](METHODS.md#direct-quenches)
+supports the same ordering thereafter for this pair.
+
+These results apply to the symmetric ensembles studied here. This small torus
+also has the symmetries of a four-dimensional cube. Broken symmetries, other
+observables and larger lattices can change which modes matter.
+
+## What changes when the drive phase flips?
 
 A driven, damped qubit reaches the target excited population of 1/3 during
-a drive-off interval. Restoring the final drive reveals a **5.68 percentage
-point** population deficit near one lifetime. Dephasing both the prepared
-and reference states before this last stage removes their difference.
-This identifies the contribution of the transverse component in this model.
-It does not certify nonclassicality or environmental memory.
+a drive-off interval. Turn the drive back on with either phase, starting from
+the same prepared state. Both populations initially **fall**. The first
+deficits are **5.68** and **21.19 percentage points**, respectively, at
+0.942 lifetimes. Reversing the drive increases the depth by a factor of 2 + √3.
 
-The comparison draws on [From Hahn to Twirling](https://github.com/uwarring82/from-hahn-to-twirling-in-60-seconds/tree/80ad399fcbcb635cd6c1c0fcd80455345f647fb3).
-That work compares pooled and branch-conditioned signals. Here the missing
-information is in a Bloch component. The drive converts it into population.
-The two protocols have distinct mechanisms.
+The Kawasaki rise requires cancellation among real modes. In the qubit a
+single damped oscillation converts transverse coherence into population.
+The half-difference of the two phase traces isolates the initial transverse
+component in this model, even with a common population error. This connects
+to the branch-conditioned readout in [From Hahn to Twirling](https://github.com/uwarring82/from-hahn-to-twirling-in-60-seconds/tree/80ad399fcbcb635cd6c1c0fcd80455345f647fb3).
+The dip alone cannot establish nonclassicality or environmental memory.
 
 ## Reproduce
 
-From the repository root with Python 3.12, run
+From the repository root with Python 3.12 or 3.13, run
 
 ```sh
 python -m venv .venv
@@ -57,11 +70,12 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1
 python -m unittest -v
-python reproduce.py
+python reproduce.py --check
 ```
+
+The check compares new calculations with all three committed CSVs and the
+scan table above without writing files. To regenerate the CSVs and figure,
+run `python reproduce.py`. CI checks the saved values before regeneration.
 
 [Methods and research questions](METHODS.md) · [Waiting scan](results/scan.csv) ·
 [Classical traces](results/kawasaki.csv) · [Qubit traces](results/qubit.csv)
-
-The calculation is deterministic. Compare floating-point results with tolerance.
-The CSV time series are subsampled for readability. Tests use the full time grid.

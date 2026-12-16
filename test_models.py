@@ -1,7 +1,8 @@
 import unittest
 import numpy as np
 from kovacs import lattice, equilibrium, step, match, traces, COLD, FINAL, HOT, WARM
-from qubit import steady, population, switch
+from qubit import FIRST_MINIMUM, W, steady, population, switch
+from spectral import FinalModes
 
 
 class Tests(unittest.TestCase):
@@ -37,29 +38,77 @@ class Tests(unittest.TestCase):
 
     def test_relaxation(self):
         _, _, d = traces()
-        self.assertEqual(np.argmax(d[:, 1]), 144)
-        self.assertAlmostEqual(d[144, 1], .00350745259, places=9)
+        self.assertAlmostEqual(d[0, 3], 0.01773698468, places=9)
+        self.assertAlmostEqual(d[:, 1].max(), .00350745259, places=9)
+        self.assertLess(np.ptp(d[143:146, 1]), 2e-8)
         self.assertTrue((np.diff(d[:, 3:], axis=0) <= 1e-13).all())
         self.assertTrue((d[:, 4] > d[:, 5]).all())
         residual = (match()[2]-equilibrium(FINAL)) @ np.linalg.matrix_power(step(FINAL), 160000)
         self.assertLess(abs(residual).sum(), 1e-9)
 
-    def test_qubit(self):
-        _, q = switch()
+    def test_mode_reconstruction(self):
+        modes = FinalModes()
+        coeff = modes.coefficients(match()[2])
+        dominant = np.argsort(-abs(coeff))[:2]
+        np.testing.assert_allclose(modes.tau[dominant], [475.6965855, 1.39427768])
+        np.testing.assert_allclose(coeff[dominant], [.00360721096, -.00299820880])
+        self.assertAlmostEqual(modes.pi @ modes.energy, -.87609681, places=8)
+        self.assertAlmostEqual(coeff.sum(), 0, places=10)
+        _, _, data = traces()
+        np.testing.assert_allclose(modes.excess(coeff, np.arange(len(data))),
+                                   data[:, 1], rtol=1e-8, atol=1e-11)
+        with self.assertRaises(ValueError):
+            modes.excess(coeff, 1.5)
+
+    def test_upstream_and_tail(self):
+        # Independent 12,870-state reference pinned in METHODS.md.
+        modes = FinalModes()
+        slow = np.argmax(abs(modes.values))
+        self.assertAlmostEqual(modes.values[slow], .9998686223608435, places=11)
+        q = np.stack([equilibrium(HOT), equilibrium(WARM)])
+        np.testing.assert_allclose(abs(modes.overlaps(q)[:, slow]),
+                                   [1.85143043, 1.46789437], rtol=1e-7)
+        lead, remainder, ratio = modes.direct_tail(16000)
+        self.assertAlmostEqual(lead, .16188209, places=7)
+        self.assertTrue(0 < remainder < 1e-12 < lead)
+        self.assertTrue(0 < ratio < 1)
+
+
+class QubitTests(unittest.TestCase):
+    def test_matched_extrema(self):
+        wait, q = switch()
+        self.assertAlmostEqual(wait, np.log(4/3))
+        np.testing.assert_allclose(q, [2/(3*np.sqrt(3)), -1/3])
         self.assertLess(np.linalg.norm(q), 1)
-        self.assertAlmostEqual(q[1], steady(1)[1])
-        self.assertAlmostEqual(population(0, q), 0)
-        self.assertLess(population(1, q), -.05)
-        # Independent RK4 integration of the affine Bloch equations.
-        def rhs(v):
-            y, z = v
-            return np.array([-.5*y-z, y-z-1])
-        v = q.copy()
-        for _ in range(100):
-            k = rhs(v)
-            l = rhs(v+.005*k)
-            m = rhs(v+.005*l)
-            v += (k+2*l+2*m+rhs(v+.01*m)) / 600
-        self.assertAlmostEqual((v[1]-steady(1)[1])/2, population(1, q), places=9)
-        mask = np.array([0, 1])
-        np.testing.assert_allclose(q*mask, steady(1)*mask)
+        self.assertAlmostEqual(FIRST_MINIMUM, .94163926)
+        minima = []
+        for sign in (1, -1):
+            self.assertAlmostEqual(population(0, q, sign), 0)
+            minima.append(population(FIRST_MINIMUM, q, sign))
+        np.testing.assert_allclose(minima, [-.056767813, -.211860362])
+        self.assertAlmostEqual(minima[1] / minima[0], 2 + np.sqrt(3))
+        with self.assertRaises(ValueError):
+            population(1, q, 0)
+
+    def test_phase_difference(self):
+        t = np.linspace(0, 8, 201)
+        for q in (switch()[1], np.array([.35, -.29]), np.array([0, .1])):
+            odd = (population(t, q, 1) - population(t, q, -1)) / 2
+            expected = q[0] * np.exp(-.75*t) * np.sin(W*t) / (2*W)
+            np.testing.assert_allclose(odd, expected, atol=1e-14)
+
+    def test_bloch_integration(self):
+        # Independent RK4 integration, including a common z mismatch.
+        for sign in (1, -1):
+            def rhs(v):
+                y, z = v
+                return np.array([-.5*y-sign*z, sign*y-z-1])
+
+            for q in (switch()[1], np.array([.35, -.29])):
+                v = q.copy()
+                for _ in range(100):
+                    k = rhs(v)
+                    l = rhs(v+.005*k)
+                    m = rhs(v+.005*l)
+                    v += (k+2*l+2*m+rhs(v+.01*m)) / 600
+                self.assertAlmostEqual((v[1]-steady(sign)[1])/2, population(1, q, sign), places=9)
