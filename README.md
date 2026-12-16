@@ -79,3 +79,11 @@ run `python reproduce.py`. CI checks the saved values before regeneration.
 
 [Methods and research questions](METHODS.md) · [Waiting scan](results/scan.csv) ·
 [Classical traces](results/kawasaki.csv) · [Qubit traces](results/qubit.csv)
+
+## Citation and reuse
+
+Cite Ulrich Warring, *Kovacs memory and hidden relaxation modes*, University of
+Freiburg, with the [repository URL](https://github.com/uwarring82/kovacs-memory)
+and commit used. See [CITATION.cff](CITATION.cff). Code and technical
+documentation use [MIT](LICENSE). Original data, figures and outreach
+materials use [CC BY 4.0](LICENSE-DATA).
