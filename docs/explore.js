@@ -78,6 +78,7 @@ function translate() {
     const file = node.hasAttribute("data-card") ? tr("en","de") : tr("README","leitfaden");
     node.href = "https://github.com/uwarring82/kovacs-memory/blob/main/outreach/chocolate/"+file+".md";
   });
+  document.querySelectorAll("[data-essay]").forEach(node=>node.href = "essay.html" + (german ? "?lang=de" : ""));
   show();
 }
 

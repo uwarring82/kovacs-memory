@@ -9,6 +9,10 @@ revealing it. Choose the [English card](outreach/chocolate/en.md) or
 blank records in [English](outreach/chocolate/README.md) and
 [German](outreach/chocolate/leitfaden.md).
 
+For the story behind the activity, read the essay *What the present leaves out*
+([English](https://uwarring82.github.io/kovacs-memory/essay.html) ·
+[Deutsch](https://uwarring82.github.io/kovacs-memory/essay.html?lang=de)).
+
 **When does a correct measurement conceal an incomplete preparation?** Two small
 calculations compare what a single observable says with what the rest of the
 state predicts. These are exploratory model results. No experimental data or
