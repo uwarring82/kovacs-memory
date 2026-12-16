@@ -128,8 +128,8 @@ For the matched state the excited population relative to 1/3 is
 The initial slopes are −0.14088 and −0.52578 per lifetime. Both fall because
 s y₀ < 2/3. Holding z = −1/3 under drive s requires s y = 2/3 to balance
 decay. The stationary y = 2Ω/(1+2Ω²) is not monotonic in Ω (4/9 at Ω = 2,
-2/3 in magnitude at |Ω| = 1), so the more strongly driven preparation carries less of
-this hidden variable than either target, and it loses more while the drive is
+2/3 in magnitude at |Ω| = 1), so the more strongly driven preparation carries a smaller
+coherence magnitude than either target, and it loses more while the drive is
 off. The first minima occur at arctan(4ω/3)/ω ≈ 0.94164 lifetimes,
 between samples of the 0.04 grid. The magnitude ratio is 2 + √3. This dip
 has the opposite sign to the Kawasaki rise. A drive is a different control

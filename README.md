@@ -59,8 +59,8 @@ observables and larger lattices can change which modes matter.
 A driven, damped qubit reaches the target excited population of 1/3 during
 a drive-off interval. Turn the drive back on with either phase, starting from
 the same prepared state. Both populations initially **fall**, opposite to the
-Kawasaki rise: the stronger preparation drive leaves less coherence than either
-target needs to balance decay. The first
+Kawasaki rise: the stronger preparation drive leaves too little coherence to
+balance decay, and for the reversed drive it has the wrong sign. The first
 deficits are **5.68** and **21.19 percentage points**, respectively, at
 0.942 lifetimes. Reversing the drive increases the depth by a factor of 2 + √3.
 
