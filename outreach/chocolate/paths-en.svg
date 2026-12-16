@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290" role="img">
+<title>Tempering / Spin simulation</title>
+<style>text{font:20px sans-serif;fill:#33221c}.bold{font-weight:bold;font-size:23px}</style>
+<rect width="100%" height="100%" fill="#fdf8ef"/>
+<path d="M460 18V275" stroke="#dacbb7"/><g transform="translate(0 0)">
+<text x="54" y="36" class="bold">Tempering</text>
+<path d="M49 55V246H424" stroke="#755f51" fill="none"/>
+<text transform="translate(30 220) rotate(-90)">Temperature</text>
+<text x="335" y="274">Time →</text>
+<path d="M61 79 H152 L192 214 H222 L291 151 H336 L409 227" fill="none" stroke="#a44826" stroke-width="5" stroke-linejoin="round"/>
+<text x="61" y="110">Melt</text>
+<text x="151" y="236">Cool</text>
+<text x="238" y="135">Reheat</text>
+<text x="290" y="232">Set</text>
+</g><g transform="translate(460 0)">
+<text x="54" y="36" class="bold">Spin simulation</text>
+<path d="M49 55V246H424" stroke="#755f51" fill="none"/>
+<text transform="translate(30 220) rotate(-90)">Temperature</text>
+<text x="335" y="274">Time →</text>
+<path d="M61 79 H127 V214 H263 V151 H409" fill="none" stroke="#056760" stroke-width="5" stroke-linejoin="round"/>
+<text x="61" y="110">Hot</text>
+<text x="153" y="236">Wait</text>
+<text x="191" y="126">Energy matches</text>
+<text x="329" y="183">Hold</text>
+</g>
+</svg>

@@ -1,46 +1,55 @@
 # Does chocolate remember?
 
-**Facilitator guide · 15 minutes · proposed classroom pilot**
+*What its shine can tell us, and what a Kovacs experiment would have to show*
 
-Open a visitor card before showing any plots. Each card hides the answer until the group has made a prediction.
+[English visitor card](en.md) · [Deutsche Mitmachkarte](de.md) · [Deutscher Leitfaden](leitfaden.md)
 
-[English visitor card](en.md) · [Deutsche Mitmachkarte](de.md)
+**15-minute pilot for upper-secondary classes and open days.** For younger groups, use the chocolate and ageing comparison only, then ask the exit question. Keep the simulation curve folded away until everyone has made a prediction.
 
-## Before the session
+## Prepare in advance
 
 Bring three coded pairs of solid chocolate, a lamp, a dark card with a white stripe and the visitor card. Visitors only need to look. No heating or tasting during the session.
 
-1. Split a single melt of dark couverture. Temper one portion using the maker’s curve. Pour the other directly into moulds and let it cool. Record the actual time and temperature paths, including pouring temperatures.
-2. Use equal amounts in identical clean, dry moulds. Keep thickness, mould finish, cooling environment, storage and age as similar as possible. Let both sets reach the same room temperature. Check and record it on spare pieces from each group.
-3. Put one piece of each kind in each pair, moulded face up. Randomize left and right separately for each pair and keep the key hidden. Three pieces from one pour are repeat observations of that pour.
+1. Split a single melt of dark couverture. Temper one portion following the maker’s cooling and reheating curve. Pour the other directly. Record times and temperatures, including at pouring.
+2. Use equal amounts in identical clean, dry moulds. Match thickness, cooling after pouring, storage and age. Check on spare pieces that both sets have reached the same room temperature. Untempered pieces may stick. Mould contact and release marks alone can make the votes almost unanimous. Record these clues.
+3. Pair one of each kind, moulded face up. Randomize left and right for each pair and hide the key. Three pieces from one pour are repeat observations of that pour.
+4. **Optional ageing example.** Photograph an extra untempered piece when it sets and again a week later at the same temperature, angle and lighting. Bring the piece and both dated photos. Show any pale bloom that developed. If nothing changed visibly, report that too.
 
 ## Run the session
 
-**0–5 min · Can you read the history?** Illuminate the striped card and position it so its reflection is visible on the chocolate. Keep the lamp, card and viewing angle fixed. Ask for a vote on each pair before revealing any labels. Swap the pieces to check whether the effect follows the sample or the lighting. Count uncertain votes too. If the stripe is invisible on both pieces, record an uncertain vote.
+**0–4 min · Which piece took the detour?** Position the illuminated stripe so visitors can see its reflection in the chocolate. Keep the viewing angle fixed. Collect left, right and unsure votes for all pairs. Swap positions to see if the clue follows the piece. Reveal the key. A sharp edge gives a clue about the surface. Gloss alone cannot identify a crystal form.
 
-**5–10 min · What happens next?** Reveal the preparation key. A sharper reflection may give a clue about surface structure. Different moulds, condensation or handling can give similar clues. Even a perfect score cannot identify a crystal form. If the samples look alike, ask what else one might measure. Then use the second half of the visitor card.
+**4–7 min · Follow the temperature paths.** Compare the dated photos, if available. Ask what might change over a week even when the thermometer reads the same. Two snapshots cannot establish a rise and return. Trace both paths on the card with a finger. Both cool below an intermediate temperature and warm back up. Chocolate then cools again to set. Tempering sets no requirement for the shine to equal a reference value.
 
-**10–15 min · What was hidden?** In the [4×4 Kawasaki calculation](../../METHODS.md), many arrangements of spins can give the same mean energy. Some arrangements are still too common and others too rare. As they change at different rates, their contributions to the mean stop cancelling. The energy moves away from its equilibrium value while the distribution gets closer to equilibrium. The spin model illustrates the question and supplies no predictions about chocolate.
+**7–12 min · Predict, then reveal.** At the switch in the [spin model](../../METHODS.md), the mean energy already equals its equilibrium value for the final bath. Ask everyone to sketch what comes next. Open the curve. Each step between powers of ten on the time axis multiplies elapsed time by ten. One sweep is 16 attempted swaps. Two large contributions to the energy difference initially cancel together with smaller ones. The negative contribution decays with a time constant of about 1.4 sweeps, the positive one with about 476. The energy rises and returns. These times belong to the simulation.
 
-**What did we match in each case?** The pieces shared a temperature. The simulation also matched the measured energy to its equilibrium value at the final temperature. Only the simulation here shows a Kovacs hump.
+**12–15 min · Ask before explaining.** “What did the chocolate do? What can we tell from that?” Record the first answers anonymously before prompting. Then ask which signal started at a reference value, moved away and returned. Only the simulated energy shows a Kovacs hump here. Whether cocoa butter can do this remains open.
 
-## What would count as a Kovacs-like result in cocoa butter?
+## A separate test in cocoa butter
 
-This is an open experimental question. No chocolate measurements are reported here.
+No chocolate measurements are reported here. To test for a Kovacs-like response, plan the following before collecting data.
 
-- Choose one signal, for example transmitted intensity through a thin cocoa-butter sample. Fix the thickness, optics and detector gain. Establish a separate, stable reference at the final temperature. Set a matching tolerance from repeat measurements and choose the observation window in advance.
-- Vary the waiting time at an intermediate temperature. At the final switch, check that the sample has reached the target temperature and the signal initially matches the reference within tolerance. Record the thermal transient. A later crossing chosen from the trace cannot substitute for the initial match.
-- At fixed conditions, look for a departure beyond the uncertainty band followed by a return within it. Repeat with independent preparations. Track a direct-cooling control, reference drift and sample temperature throughout. If thermal lag, heat release or drift explains the excursion, the test is inconclusive.
+- Choose a signal such as light transmitted through a thin layer. Fix thickness, optics and gain. Establish an independent stable reference at the final temperature. Set the tolerance from repeated measurements. Specify the observation window and first reading after thermal settling in advance.
+- Record the entire temperature jump. Require an initial match within tolerance at the first specified reading. A later crossing cannot establish the match. At fixed sample temperature, look for a departure beyond uncertainty and a return within tolerance.
+- Scan waiting time and waiting temperature. Repeat independent preparations and seek a systematic trend in the matched traces, such as a shift in peak height or timing. Retain the unmatched trials too.
+- Run two controls. Cool one sample directly. Reheat another without the intermediate wait. Check thermal lag, heat release and reference drift. **Melting and recrystallization** can also turn the signal around as less stable forms melt and Form V grows. If these alternatives remain unresolved, the interpretation stays open. A stable reference alone cannot establish equilibrium.
 
-A stable reference over a finite window supports a comparison with that reference. Establishing thermodynamic equilibrium would require further evidence.
+## Anonymous pilot record
 
-## When to give the activity its own repository
+| Record once per session | Notes |
+| --- | --- |
+| Audience, group size, minutes used | |
+| Votes left / right / unsure by pair, key and release marks | |
+| Ageing interval and visible changes, including none | |
+| Energy predictions before the reveal | |
+| Visitors’ first words about chocolate before the explanation, without names | |
+| What needed prompting? What would the next facilitator change? | |
 
-First ask another facilitator to run the cards. Record what visitors predicted, which comparisons were inconclusive and what needed explanation. Consider a separate repository when a reusable kit, sensor workflow or simulator needs independent maintenance. Keep the [numerical benchmark](../../results/kawasaki.csv) here and link to a fixed revision from the new project.
+Ask another facilitator to try the cards. Consider a separate repository when a kit, sensor workflow or simulator needs independent maintenance. Keep the [numerical benchmark](../../results/kawasaki.csv) here.
 
 ## Reading
 
-- [Tempering of cocoa butter and chocolate using minor lipidic components](https://doi.org/10.1038/s41467-021-25206-1) connects microstructure and gloss.
-- [Photonic Chocolate](https://doi.org/10.1021/acs.jchemed.5c01134) explores optics and crystallization in teaching.
-- [Probing crystallization of cocoa butter via thermal and X-ray techniques](https://doi.org/10.1007/s10973-026-15784-x) investigates how heating affects residual crystal memory.
-- [Prados and Brey, The Kovacs effect](https://arxiv.org/abs/0911.4015) explains the matched-observable protocol.
+- [Tempering, microstructure and gloss](https://doi.org/10.1038/s41467-021-25206-1), *Nature Communications* (2021).
+- Martusciello et al., [Photonic Chocolate](https://doi.org/10.1021/acs.jchemed.5c01134), *Journal of Chemical Education* **103**, 4225–4236 (2026). Teaching crystallization and optics.
+- Mitsutake et al., [Probing crystallization of cocoa butter via thermal and X-ray techniques](https://doi.org/10.1007/s10973-026-15784-x), *Journal of Thermal Analysis and Calorimetry* **151**, 11753–11765 (2026). Residual crystal memory under thermal cycling.
+- Prados and Brey, [The Kovacs effect](https://arxiv.org/abs/0911.4015) (2010). Matching an observable to its equilibrium value.
