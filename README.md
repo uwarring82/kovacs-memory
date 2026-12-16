@@ -1,9 +1,13 @@
 # Kovacs memory and hidden relaxation modes
 
-**Outreach pilot · [Does chocolate remember?](outreach/chocolate/README.md)**
-Try a 15-minute blind comparison, then predict the energy trace below.
-Visitor cards are available in [English](outreach/chocolate/en.md) and
-[Deutsch](outreach/chocolate/de.md).
+**[Open the interactive activity](https://uwarring82.github.io/kovacs-memory/) ·
+[Auf Deutsch](https://uwarring82.github.io/kovacs-memory/?lang=de)**
+
+Try the 15-minute chocolate pilot, then predict the energy trace before
+revealing it. Choose the [English card](outreach/chocolate/en.md) or
+[deutsche Mitmachkarte](outreach/chocolate/de.md). Facilitator guides include
+blank records in [English](outreach/chocolate/README.md) and
+[German](outreach/chocolate/leitfaden.md).
 
 **When does a correct measurement conceal an incomplete preparation?** Two small
 calculations compare what a single observable says with what the rest of the
@@ -84,6 +88,14 @@ run `python reproduce.py`. CI checks the saved values before regeneration.
 
 [Methods and research questions](METHODS.md) · [Waiting scan](results/scan.csv) ·
 [Classical traces](results/kawasaki.csv) · [Qubit traces](results/qubit.csv)
+
+## Maintain the interactive activity
+
+Pages serves `docs/` from main. Run `python site_data.py` after regenerating
+the numerical tables and `python outreach/chocolate/figures.py` to redraw the
+cards. Both accept `--check`. The site samples the full spectral sum at
+integer attempts, in units of 10⁻³ J per spin, and converts both qubit CSV
+traces to percentage points. Predictions remain in the browser.
 
 ## Citation and reuse
 
